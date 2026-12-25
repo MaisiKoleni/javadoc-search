@@ -38,7 +38,7 @@ class TrieSearchEngineTest {
 						"java.base/java.util.BitSet.BitSet()", //
 						"java.base/java.util.EnumMap.keySet()", //
 						"jdk.jfr/jdk.jfr.Recording.getSettings()") //
-				.hasSize(737);
+				.hasSize(736);
 		assertThat(result.tags().map(SearchableEntity::qualifiedName).toList()).containsExactly(
 				"Class AccessibleStateSet", //
 				"2.0 Standard RowSet Definitions", //
@@ -61,7 +61,6 @@ class TrieSearchEngineTest {
 				"Setting Initial Permissions", //
 				"9.0 Setting Properties", //
 				"2.0 Setting Properties", //
-				"Setting a Security Manager", //
 				"Setting the ACL when creating a file", //
 				"3.0 Setting the Command and Its Parameters");
 	}

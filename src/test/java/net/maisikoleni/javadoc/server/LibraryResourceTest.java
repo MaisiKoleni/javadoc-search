@@ -18,10 +18,10 @@ class LibraryResourceTest {
 				.statusCode(Status.OK.getStatusCode()) //
 				.body(is("""
 						[{\
-						"baseUrl":"https://docs.oracle.com/en/java/javase/23/docs/api/",\
+						"baseUrl":"https://docs.oracle.com/en/java/javase/27/docs/api/",\
 						"description":"Latest JDK Release API",\
 						"id":"jdk-latest",\
-						"name":"latest JDK (23)"\
+						"name":"latest JDK (27)"\
 						},{\
 						"baseUrl":"https://junit.org/junit5/docs/current/api/",\
 						"description":"Current JUnit 5 API",\

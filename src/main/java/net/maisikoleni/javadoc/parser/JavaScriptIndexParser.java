@@ -5,6 +5,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 public final class JavaScriptIndexParser {
@@ -12,7 +13,10 @@ public final class JavaScriptIndexParser {
 	private static final Pattern JSON_ENTITY_ARRAY_PATTERN = Pattern
 			.compile("^\\w++\\s*+=\\s*+([^;]++)(;\\s*+\\w++\\(\\)\\s*+;)?\\s*+$");
 
-	private static final JsonMapper MAPPER = JsonMapper.builder().build();
+	// JDK 25+ index entries include a `k` display-kind field that the JDK does not use for ranking.
+	private static final JsonMapper MAPPER = JsonMapper.builder()
+			.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+			.build();
 
 	private JavaScriptIndexParser() {
 	}

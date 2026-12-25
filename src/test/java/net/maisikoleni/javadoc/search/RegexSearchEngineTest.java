@@ -43,21 +43,20 @@ class RegexSearchEngineTest {
 				.hasSize(72);
 		assertThat(result.members().map(SearchableEntity::qualifiedName).toList()) //
 				.startsWith( //
-						"java.base/java.nio.file.attribute.PosixFilePermissions.asFileAttribute(Set<PosixFilePermission>)", //
-						"java.base/java.util.Collections.checkedSet(Set<E>, Class<E>)", //
-						"jdk.jfr/jdk.jfr.SettingControl.combine(Set<String>)", //
-						"java.compiler/javax.lang.model.util.ElementFilter.constructorsIn(Set<? extends Element>)", //
-						"java.base/java.lang.module.ModuleDescriptor.Builder.exports(Set<ModuleDescriptor.Exports.Modifier>, String)", //
-						"java.base/java.lang.module.ModuleDescriptor.Builder.exports(Set<ModuleDescriptor.Exports.Modifier>, String, Set<String>)", //
-						"java.compiler/javax.lang.model.util.ElementFilter.fieldsIn(Set<? extends Element>)", //
-						"java.desktop/java.awt.font.NumericShaper.getContextualShaper(Set<NumericShaper.Range>)", //
-						"java.desktop/java.awt.font.NumericShaper.getContextualShaper(Set<NumericShaper.Range>, NumericShaper.Range)", //
-						"java.compiler/javax.annotation.processing.RoundEnvironment.getElementsAnnotatedWithAny(Set<Class<? extends Annotation>>)", //
-						"java.base/java.lang.StackWalker.getInstance(Set<StackWalker.Option>)", //
-						"java.base/java.lang.StackWalker.getInstance(Set<StackWalker.Option>, int)") //
-				.hasSize(737);
+						"java.base/java.nio.file.attribute.PosixFilePermissions.asFileAttribute(Set)", //
+						"java.base/java.util.Collections.checkedSet(Set, Class)", //
+						"jdk.jfr/jdk.jfr.SettingControl.combine(Set)", //
+						"java.compiler/javax.lang.model.util.ElementFilter.constructorsIn(Set)", //
+						"java.base/java.lang.module.ModuleDescriptor.Builder.exports(Set, String)", //
+						"java.base/java.lang.module.ModuleDescriptor.Builder.exports(Set, String, Set)", //
+						"java.compiler/javax.lang.model.util.ElementFilter.fieldsIn(Set)", //
+						"java.desktop/java.awt.font.NumericShaper.getContextualShaper(Set)", //
+						"java.desktop/java.awt.font.NumericShaper.getContextualShaper(Set, NumericShaper.Range)", //
+						"java.compiler/javax.annotation.processing.RoundEnvironment.getElementsAnnotatedWithAny(Set)", //
+						"java.base/java.lang.StackWalker.getInstance(Set)", //
+						"java.base/java.lang.StackWalker.getInstance(Set, int)") //
+				.hasSize(736);
 		assertThat(result.tags().map(SearchableEntity::qualifiedName).toList()).containsExactly(
-				"Setting a Security Manager", //
 				"Setting Initial Permissions", //
 				"Setting the ACL when creating a file", //
 				"1.0 Creating a CachedRowSet Object", //

@@ -19,7 +19,7 @@ class LegacyApiV1SearchResourceTest {
 				.body(is("")) //
 				.statusCode(Status.SEE_OTHER.getStatusCode()) //
 				.header(HttpHeaders.LOCATION,
-						"https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/util/stream/Collector.html");
+						"https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/stream/Collector.html");
 	}
 
 	@Test

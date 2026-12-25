@@ -22,7 +22,7 @@ class RankedTrieSearchEngineTest {
 	/**
 	 * This is expected to be stable on the premise that String.hashCode unchanged.
 	 */
-	private static final int EXPECTED_HASH_CODE = 2108656732;
+	private static final int EXPECTED_HASH_CODE = -873902609;
 
 	@Inject
 	@FixLibraryId

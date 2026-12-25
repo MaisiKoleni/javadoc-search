@@ -31,6 +31,8 @@ latest full release with one of the following:
 
 - `jdk-11` for the JDK 11 API
 - `jdk-17` for the JDK 17 API
+- `jdk-21` for the JDK 21 API
+- `jdk-25` for the JDK 25 API
 - `junit5-latest` for the current JUnit 5 API
 
 The same works for the website in the browser as well.

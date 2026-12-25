@@ -24,10 +24,12 @@ class JavaScriptIndexParserTest {
 	static final String PACKAGE_INDEX = """
 			[{
 			    "l": "All Packages",
+			    "k": "18",
 			    "u": "allpackages-index.html"
 			}, {
 			    "m": "java.base",
-			    "l": "java.io"
+			    "l": "java.io",
+			    "k": "2"
 			}]""";
 	static final JsonPackage[] EXPECTED_PACKAGES = { //
 			new JsonPackage(null, "All Packages", "allpackages-index.html"), //
@@ -37,14 +39,17 @@ class JavaScriptIndexParserTest {
 	static final String TYPE_INDEX = """
 			[{
 			    "l": "All Classes and Interfaces",
+			    "k": "18",
 			    "u": "allclasses-index.html"
 			}, {
 			    "p": "java.io",
 			    "m": "java.base",
-			    "l": "SelectorProvider"
+			    "l": "SelectorProvider",
+			    "k": "8"
 			}, {
 			    "p": "java.io",
-			    "l": "HTML.Attribute"
+			    "l": "HTML.Attribute",
+			    "k": "12"
 			}]""";
 	static final JsonType[] EXPECTED_TYPES = { //
 			new JsonType(null, null, "All Classes and Interfaces", "allclasses-index.html"), //
@@ -57,26 +62,31 @@ class JavaScriptIndexParserTest {
 			    "p": "java.io",
 			    "c": "SelectorProvider",
 			    "l": "getDividerLocation(JSplitPane)",
-			    "u": "getDividerLocation(javax.swing.JSplitPane)"
+			    "u": "getDividerLocation(javax.swing.JSplitPane)",
+			    "k": "0"
 			}, {
 			    "p": "java.io",
 			    "c": "SelectorProvider",
 			    "l": "SelectorProvider(Class<? extends Enum>, String)",
-			    "u": "%3Cinit%3E(java.lang.Class,java.lang.String)"
+			    "u": "%3Cinit%3E(java.lang.Class,java.lang.String)",
+			    "k": "1"
 			}, {
 			    "p": "java.io",
 			    "c": "HTML.Attribute",
-			    "l": "abs()"
+			    "l": "abs()",
+			    "k": "0"
 			}, {
 			    "p": "java.io",
 			    "c": "HTML.Attribute",
-			    "l": "ABSTRACT"
+			    "l": "ABSTRACT",
+			    "k": "7"
 			}, {
 			    "m": "java.base",
 			    "p": "java.io",
 			    "c": "HTML.Attribute",
 			    "l": "Attribute()",
-			    "u": "%3Cinit%3E()"
+			    "u": "%3Cinit%3E()",
+			    "k": "1"
 			}]""";
 	static final JsonMember[] EXPECTED_MEMBERS = { //
 			new JsonMember(null, "java.io", "SelectorProvider", "getDividerLocation(JSplitPane)",
@@ -93,15 +103,18 @@ class JavaScriptIndexParserTest {
 			    "l": "file.encoding",
 			    "h": "java.lang.System.getProperties()",
 			    "d": "System Property",
-			    "u": "java.base/java/lang/System.html#file.encoding"
+			    "u": "java.base/java/lang/System.html#file.encoding",
+			    "k": "15"
 			}, {
 			    "l": "Annotation Processing",
 			    "h": "module java.compiler",
-			    "u": "java.compiler/module-summary.html#AnnotationProcessing"
+			    "u": "java.compiler/module-summary.html#AnnotationProcessing",
+			    "k": "14"
 			}, {
 			    "l": "Serialized Form",
 			    "h": "",
-			    "u": "serialized-form.html"
+			    "u": "serialized-form.html",
+			    "k": "17"
 			}]""";
 	static final JsonTag[] EXPECTED_TAGS = { //
 			new JsonTag("file.encoding", "java.lang.System.getProperties()", "System Property",

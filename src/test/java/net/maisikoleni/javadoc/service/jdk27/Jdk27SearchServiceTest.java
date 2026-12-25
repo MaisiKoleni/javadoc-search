@@ -1,4 +1,4 @@
-package net.maisikoleni.javadoc.service.jdk21;
+package net.maisikoleni.javadoc.service.jdk27;
 
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @QuarkusTest
-class Jdk21SearchSerivceTest {
+class Jdk27SearchServiceTest {
 
 	@Inject
 	@FixLibraryId
@@ -22,7 +22,7 @@ class Jdk21SearchSerivceTest {
 	@Test
 	void testBaseUrl() {
 		assertThat(searchService.javadoc().baseUrl()).isEqualTo(
-				URI.create("https://docs.oracle.com/en/java/javase/23/docs/api/"));
+				URI.create("https://docs.oracle.com/en/java/javase/27/docs/api/"));
 	}
 
 	@Test
@@ -30,7 +30,6 @@ class Jdk21SearchSerivceTest {
 		var results = searchAsList("Set");
 		assertThat(results.lines().limit(62).collect(Collectors.joining("\n"))).isEqualTo(expectedSearchResults("""
 				java.base/java.util.Set
-				Setting a Security Manager
 				Setting Initial Permissions
 				Setting the ACL when creating a file
 				java.desktop/javax.print.attribute.SetOfIntegerSyntax
@@ -91,8 +90,9 @@ class Jdk21SearchSerivceTest {
 				java.base/java.util.SortedSet
 				java.desktop/javax.swing.text.StyleContext.SmallAttributeSet
 				java.desktop/javax.swing.text.StyleConstants.TabSet
+				java.desktop/javax.swing.text.TabSet
 				"""));
-		assertThat(results).hasLineCount(833);
+		assertThat(results).hasLineCount(831);
 	}
 
 	@Test
@@ -105,9 +105,9 @@ class Jdk21SearchSerivceTest {
 				java.base/java.util.Spliterators.AbstractLongSpliterator
 				java.base/java.util.Spliterators.AbstractSpliterator
 				java.desktop/java.awt.Scrollbar.addAdjustmentListener(AdjustmentListener)
-				java.base/java.util.Set.addAll(Collection<? extends E>)
+				java.base/java.util.Set.addAll(Collection)
 				java.base/java.lang.String.charAt(int)
-				java.base/java.util.Set.containsAll(Collection<?>)
+				java.base/java.util.Set.containsAll(Collection)
 				java.base/java.util.Scanner.findAll(Pattern)
 				java.base/java.util.Scanner.findAll(String)
 				java.desktop/java.awt.Scrollbar.getAccessibleContext()
@@ -117,15 +117,15 @@ class Jdk21SearchSerivceTest {
 				java.base/java.security.Security.getAlgorithms(String)
 				java.desktop/java.beans.Statement.getArguments()
 				java.sql/java.sql.Struct.getAttributes()
-				java.sql/java.sql.Struct.getAttributes(Map<String, Class<?>>)
+				java.sql/java.sql.Struct.getAttributes(Map)
 				java.desktop/java.awt.Scrollbar.processAdjustmentEvent(AdjustmentEvent)
 				java.desktop/java.awt.Scrollbar.removeAdjustmentListener(AdjustmentListener)
-				java.base/java.util.Set.removeAll(Collection<?>)
+				java.base/java.util.Set.removeAll(Collection)
 				java.base/java.lang.String.replaceAll(String, String)
-				java.base/java.util.Set.retainAll(Collection<?>)
+				java.base/java.util.Set.retainAll(Collection)
 				java.base/java.util.Set.toArray()
 				java.base/java.util.Set.toArray(T[])
-				java.base/java.util.Spliterator.tryAdvance(Consumer<? super T>)
+				java.base/java.util.Spliterator.tryAdvance(Consumer)
 				"""));
 	}
 
@@ -158,6 +158,10 @@ class Jdk21SearchSerivceTest {
 				java.base/java.lang.StrictMath.max(float, float)
 				java.base/java.lang.StrictMath.max(int, int)
 				java.base/java.lang.StrictMath.max(long, long)
+				jdk.incubator.vector/jdk.incubator.vector.VectorMath.maxUnsigned(byte, byte)
+				jdk.incubator.vector/jdk.incubator.vector.VectorMath.maxUnsigned(int, int)
+				jdk.incubator.vector/jdk.incubator.vector.VectorMath.maxUnsigned(long, long)
+				jdk.incubator.vector/jdk.incubator.vector.VectorMath.maxUnsigned(short, short)
 				"""));
 	}
 
