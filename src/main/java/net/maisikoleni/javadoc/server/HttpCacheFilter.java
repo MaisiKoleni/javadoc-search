@@ -33,5 +33,11 @@ public class HttpCacheFilter implements ContainerRequestFilter, ContainerRespons
 	@Override
 	public void filter(ContainerRequestContext requestContext, ContainerResponseContext responseContext) {
 		responseContext.getHeaders().add(HttpHeaders.ETAG, SERVER_RUN_ID);
+		responseContext.getHeaders().putSingle("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+		responseContext.getHeaders().putSingle("X-Content-Type-Options", "nosniff");
+		responseContext.getHeaders().putSingle("X-Frame-Options", "DENY");
+		responseContext.getHeaders().putSingle("Referrer-Policy", "no-referrer");
+		responseContext.getHeaders().putSingle("Content-Security-Policy",
+				"default-src 'self'; script-src https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; child-src 'none'; frame-ancestors 'none'");
 	}
 }

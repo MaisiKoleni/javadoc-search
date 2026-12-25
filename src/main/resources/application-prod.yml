@@ -2,8 +2,8 @@ quarkus:
   locales: en-US
   default-locale: en-US
   http:
-    port: 8080
-    ssl-port: 8443
+    port: 80
+    ssl-port: 443
     cors:
       enabled: true
     limits:
@@ -14,6 +14,8 @@ quarkus:
     body:
       handle-file-uploads: false
       uploads-directory: uploads
+  smallrye-openapi:
+    enabled: false
   log:
     category:
       "net.maisikoleni":
