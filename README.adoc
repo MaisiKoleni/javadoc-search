@@ -192,7 +192,7 @@ if case-sensitive did not yield _any_ results.
 
 == Building
 
-This project requires at least JDK 17.
+This project requires at least JDK 27.
 
 Building should be straightforward since this is a regular Maven project.
 
