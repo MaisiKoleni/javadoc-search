@@ -4,7 +4,8 @@ quarkus:
   http:
     port: 8080
     ssl-port: 8443
-    cors: true
+    cors:
+      enabled: true
     limits:
       max-body-size: 16384
       max-header-size: 8192 

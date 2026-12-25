@@ -3,6 +3,8 @@ package net.maisikoleni.javadoc.server;
 import java.util.List;
 import java.util.OptionalInt;
 
+import io.vertx.core.http.HttpServerRequest;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Path;
@@ -28,7 +30,9 @@ public class SearchResource implements JavadocSearch {
 	}
 
 	@Override
-	public Response searchAndRedirect(String query) {
+	public Response searchAndRedirect(String query, HttpServerRequest request) {
+		if (query == null && request.params().contains("query"))
+			query = "";
 		searchValidator.validateQuery(query);
 		var startTime = System.nanoTime();
 		var destination = searchSerivce.getBestUrl(query);

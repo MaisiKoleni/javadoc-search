@@ -3,7 +3,7 @@ package net.maisikoleni.javadoc.service;
 import java.net.URI;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 import net.maisikoleni.javadoc.Constants;
 import net.maisikoleni.javadoc.entities.JavadocIndex;

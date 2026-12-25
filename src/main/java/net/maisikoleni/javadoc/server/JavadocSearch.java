@@ -1,7 +1,10 @@
 package net.maisikoleni.javadoc.server;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalInt;
+
+import io.vertx.core.http.HttpServerRequest;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -23,7 +26,7 @@ public interface JavadocSearch {
 	 */
 	@GET
 	@Path("redirect")
-	Response searchAndRedirect(@QueryParam("query") String query);
+	Response searchAndRedirect(@QueryParam("query") String query, HttpServerRequest request);
 
 	/**
 	 * Returns the top search suggestions.
@@ -48,8 +51,11 @@ public interface JavadocSearch {
 	@Path("suggestions")
 	@Produces(MediaType.APPLICATION_JSON)
 	default List<Object> suggestionsForBrowser(@QueryParam("query") String query,
-			@QueryParam("count") OptionalInt count) {
-		return List.of(query, suggestions(query, count));
+			@QueryParam("count") Optional<Integer> count, HttpServerRequest request) {
+		if (query == null && request.params().contains("query"))
+			query = "";
+		var resultCount = count.map(OptionalInt::of).orElseGet(OptionalInt::empty);
+		return List.of(query, suggestions(query, resultCount));
 	}
 
 }

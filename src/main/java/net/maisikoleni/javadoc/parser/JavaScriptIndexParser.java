@@ -4,14 +4,15 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.type.TypeFactory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 
 public final class JavaScriptIndexParser {
 
 	private static final Pattern JSON_ENTITY_ARRAY_PATTERN = Pattern
 			.compile("^\\w++\\s*+=\\s*+([^;]++)(;\\s*+\\w++\\(\\)\\s*+;)?\\s*+$");
+
+	private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
 	private JavaScriptIndexParser() {
 	}
@@ -24,9 +25,9 @@ public final class JavaScriptIndexParser {
 		Matcher matcher = JSON_ENTITY_ARRAY_PATTERN.matcher(content);
 		String jsonEntityArray = matcher.matches() ? matcher.group(1) : content;
 		try {
-			return new ObjectMapper().readValue(jsonEntityArray,
-					TypeFactory.defaultInstance().constructParametricType(List.class, entityType));
-		} catch (JsonProcessingException e) {
+			return MAPPER.readValue(jsonEntityArray,
+					MAPPER.getTypeFactory().constructParametricType(List.class, entityType));
+		} catch (JacksonException e) {
 			throw new IllegalArgumentException("invalid javadoc search index content", e);
 		}
 	}

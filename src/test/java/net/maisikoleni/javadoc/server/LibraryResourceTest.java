@@ -18,20 +18,20 @@ class LibraryResourceTest {
 				.statusCode(Status.OK.getStatusCode()) //
 				.body(is("""
 						[{\
-						"name":"latest JDK (23)",\
-						"id":"jdk-latest",\
+						"baseUrl":"https://docs.oracle.com/en/java/javase/23/docs/api/",\
 						"description":"Latest JDK Release API",\
-						"baseUrl":"https://docs.oracle.com/en/java/javase/23/docs/api/"\
+						"id":"jdk-latest",\
+						"name":"latest JDK (23)"\
 						},{\
-						"name":"JUnit 5",\
-						"id":"junit5-latest",\
+						"baseUrl":"https://junit.org/junit5/docs/current/api/",\
 						"description":"Current JUnit 5 API",\
-						"baseUrl":"https://junit.org/junit5/docs/current/api/"\
+						"id":"junit5-latest",\
+						"name":"JUnit 5"\
 						},{\
-						"name":"JDK 21",\
-						"id":"jdk-21",\
+						"baseUrl":"https://docs.oracle.com/en/java/javase/21/docs/api/",\
 						"description":"JDK 21",\
-						"baseUrl":"https://docs.oracle.com/en/java/javase/21/docs/api/"\
+						"id":"jdk-21",\
+						"name":"JDK 21"\
 						}]\
 						"""));
 	}

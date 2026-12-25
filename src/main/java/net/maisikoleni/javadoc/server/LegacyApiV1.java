@@ -3,6 +3,8 @@ package net.maisikoleni.javadoc.server;
 import java.util.List;
 import java.util.OptionalInt;
 
+import io.vertx.core.http.HttpServerRequest;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Path;
@@ -27,8 +29,8 @@ public class LegacyApiV1 implements JavadocSearch {
 	SearchReporter searchReporter;
 
 	@Override
-	public Response searchAndRedirect(String query) {
-		return newSearchResource().searchAndRedirect(query);
+	public Response searchAndRedirect(String query, HttpServerRequest request) {
+		return newSearchResource().searchAndRedirect(query, request);
 	}
 
 	@Override

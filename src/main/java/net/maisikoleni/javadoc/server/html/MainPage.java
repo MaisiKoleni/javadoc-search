@@ -2,7 +2,7 @@ package net.maisikoleni.javadoc.server.html;
 
 import java.util.Optional;
 
-import org.jboss.resteasy.annotations.cache.Cache;
+import org.jboss.resteasy.reactive.Cache;
 
 import net.maisikoleni.javadoc.Constants;
 import net.maisikoleni.javadoc.service.JavadocSearchEngines;

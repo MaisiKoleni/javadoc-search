@@ -23,17 +23,17 @@
 		<maven.compiler.target>23</maven.compiler.target>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<compiler-plugin.version>3.13.0</compiler-plugin.version>
+		<compiler-plugin.version>3.16.0</compiler-plugin.version>
 		<failsafe.useModulePath>false</failsafe.useModulePath>
 		<maven.compiler.release>23</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
 		<quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-		<quarkus.platform.version>3.16.4</quarkus.platform.version>
-		<surefire-plugin.version>3.5.2</surefire-plugin.version>
-		<eclipsestore.version>2.0.0</eclipsestore.version>
-		<assertj.version>3.26.3</assertj.version>
+		<quarkus.platform.version>4.0.2.1</quarkus.platform.version>
+		<surefire-plugin.version>3.7.0</surefire-plugin.version>
+		<eclipsestore.version>4.4.0</eclipsestore.version>
+		<assertj.version>3.27.7</assertj.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
@@ -65,7 +65,7 @@
 		</dependency>
 		<dependency>
 			<groupId>io.quarkus</groupId>
-			<artifactId>quarkus-resteasy-jackson</artifactId>
+			<artifactId>quarkus-rest-jackson</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>io.quarkus</groupId>
@@ -73,7 +73,7 @@
 		</dependency>
 		<dependency>
 			<groupId>io.quarkus</groupId>
-			<artifactId>quarkus-resteasy-qute</artifactId>
+			<artifactId>quarkus-rest-qute</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>io.quarkus</groupId>
@@ -94,7 +94,7 @@
 		</dependency> -->
 		<dependency>
 			<groupId>io.quarkus</groupId>
-			<artifactId>quarkus-junit5</artifactId>
+			<artifactId>quarkus-junit</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -148,7 +148,7 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>${surefire-plugin.version}</version>
 				<configuration>
-					<argLine>-ea --add-exports java.base/jdk.internal.misc=ALL-UNNAMED</argLine>
+					<argLine>@{argLine} -ea --add-exports java.base/jdk.internal.misc=ALL-UNNAMED</argLine>
 					<systemPropertyVariables>
 						<java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
 						<maven.home>${maven.home}</maven.home>
@@ -177,7 +177,7 @@
 									<goal>verify</goal>
 								</goals>
 								<configuration>
-									<argLine>-ea --add-exports java.base/jdk.internal.misc=ALL-UNNAMED</argLine>
+									<argLine>@{argLine} -ea --add-exports java.base/jdk.internal.misc=ALL-UNNAMED</argLine>
 									<systemPropertyVariables>
 										<native.image.path>${project.build.directory}/${project.build.finalName}-runner</native.image.path>
 										<java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
@@ -190,7 +190,7 @@
 				</plugins>
 			</build>
 			<properties>
-				<quarkus.package.type>native</quarkus.package.type>
+				<quarkus.native.enabled>true</quarkus.native.enabled>
 			</properties>
 		</profile>
 	</profiles>

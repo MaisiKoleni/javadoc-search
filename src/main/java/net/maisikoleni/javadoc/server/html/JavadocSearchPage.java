@@ -4,7 +4,7 @@ import java.net.URI;
 import java.util.Collection;
 import java.util.Optional;
 
-import org.jboss.resteasy.annotations.cache.Cache;
+import org.jboss.resteasy.reactive.Cache;
 
 import net.maisikoleni.javadoc.Constants;
 import net.maisikoleni.javadoc.config.Configuration;
@@ -18,6 +18,8 @@ import net.maisikoleni.javadoc.service.SearchService;
 
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
+import io.vertx.core.http.HttpServerRequest;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -72,7 +74,9 @@ public final class JavadocSearchPage {
 	@GET
 	@Path("search-suggestions")
 	@Produces(MediaType.TEXT_HTML)
-	public Response getSearchSuggestionTable(@QueryParam(QUERY_NAME) String query) {
+	public Response getSearchSuggestionTable(@QueryParam(QUERY_NAME) String query, HttpServerRequest request) {
+		if (query == null && request.params().contains(QUERY_NAME))
+			query = "";
 		var html = getSuggestionTable(query).render();
 		var newUri = UriBuilder.fromResource(JavadocSearchPage.class).replaceQueryParam(QUERY_NAME, query)
 				.build(libraryId);

@@ -13,11 +13,10 @@ import jakarta.enterprise.util.Nonbinding;
 import jakarta.inject.Inject;
 import jakarta.inject.Qualifier;
 import jakarta.inject.Singleton;
+import jakarta.ws.rs.InternalServerErrorException;
 import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.UriInfo;
 
-import org.jboss.resteasy.spi.InternalServerErrorException;
-import org.jboss.resteasy.spi.ResteasyProviderFactory;
+import org.jboss.resteasy.reactive.server.core.CurrentRequestManager;
 
 import net.maisikoleni.javadoc.Constants;
 
@@ -35,8 +34,10 @@ public class SearchServiceProvider {
 	@Default
 	@RequestScoped
 	public SearchService newRequestDependent() {
-		UriInfo uriInfo = ResteasyProviderFactory.getInstance().getContextData(UriInfo.class);
-		var id = uriInfo.getPathParameters().getFirst(Constants.LIBRARY_ID_PARAMETER);
+		var request = CurrentRequestManager.get();
+		if (request == null)
+			throw new InternalServerErrorException("No current REST request found.");
+		var id = request.getPathParameter(Constants.LIBRARY_ID_PARAMETER, false);
 		if (id == null)
 			throw new InternalServerErrorException(
 					"No path parameter with name '" + Constants.LIBRARY_ID_PARAMETER + "' found.");
