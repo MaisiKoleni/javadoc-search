@@ -38,6 +38,6 @@ public class HttpCacheFilter implements ContainerRequestFilter, ContainerRespons
 		responseContext.getHeaders().putSingle("X-Frame-Options", "DENY");
 		responseContext.getHeaders().putSingle("Referrer-Policy", "no-referrer");
 		responseContext.getHeaders().putSingle("Content-Security-Policy",
-				"default-src 'self'; script-src https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; child-src 'none'; frame-ancestors 'none'");
+				"default-src 'self'; script-src 'self'; style-src 'self'; child-src 'none'; frame-ancestors 'none'");
 	}
 }

@@ -34,6 +34,8 @@
 		<surefire-plugin.version>3.7.0</surefire-plugin.version>
 		<eclipsestore.version>4.4.0</eclipsestore.version>
 		<assertj.version>3.27.7</assertj.version>
+		<bootstrap.version>5.3.9</bootstrap.version>
+		<htmx.version>4.0.2</htmx.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
@@ -82,6 +84,21 @@
 		<dependency>
 			<groupId>io.quarkus</groupId>
 			<artifactId>quarkus-hibernate-validator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.quarkus</groupId>
+			<artifactId>quarkus-web-dependency-locator</artifactId>
+		</dependency>
+		<!-- WebJars -->
+		<dependency>
+			<groupId>org.webjars.npm</groupId>
+			<artifactId>bootstrap</artifactId>
+			<version>${bootstrap.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.webjars.npm</groupId>
+			<artifactId>htmx.org</artifactId>
+			<version>${htmx.version}</version>
 		</dependency>
 		<!--
 		<dependency>
