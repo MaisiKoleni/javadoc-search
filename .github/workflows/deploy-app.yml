@@ -6,11 +6,13 @@ permissions:
 on:
   workflow_dispatch:
 
+concurrency:
+  group: deploy-javadoc-search-production
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    name: Deploy to javadoc-search.maisikoleni.net
-    environment: javadoc-search.maisikoleni.net
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -23,24 +25,66 @@ jobs:
         cache: maven
     - name: Package with Maven
       run: mvn -B verify
+    - name: Upload build artifact
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: quarkus-app
+        path: target/quarkus-app/
+        if-no-files-found: error
+        retention-days: 1
+        include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy to javadoc-search.maisikoleni.net
+    environment: javadoc-search.maisikoleni.net
+    steps:
+    - name: Download build artifact
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      with:
+        name: quarkus-app
+        path: target/quarkus-app
+        digest-mismatch: error
     - name: Hash and sign
+      env:
+        DEPLOY_PRIVATE_KEY: ${{ secrets.DEPLOY_PRIVATE_KEY }}
       run: |
-        install -m 600 -D /dev/null ~/.deploy_key.pem
-        echo "${{ secrets.DEPLOY_PRIVATE_KEY }}" > ~/.deploy_key.pem
+        HASH_FILE="$(mktemp)"
+        trap 'rm -f "$HOME/.deploy_key.pem" "$HASH_FILE"' EXIT
+        install -m 600 -D /dev/null "$HOME/.deploy_key.pem"
+        printf '%s\n' "$DEPLOY_PRIVATE_KEY" > "$HOME/.deploy_key.pem"
         cd target/quarkus-app
-        find . -type f ! -path "./.signature" ! -path "./.done" -print0 | env LC_ALL=C sort -z | xargs -0 sha256sum | openssl dgst -sha256 -sign ~/.deploy_key.pem -out .signature
-        cd ../..
-        rm ~/.deploy_key.pem
+        rm -f .signature .done .manifest
+        find . -type f ! -path "./.signature" ! -path "./.done" ! -path "./.manifest" -print0 \
+          | env LC_ALL=C sort -z | xargs -0 sha256sum > "$HASH_FILE"
+        {
+          printf 'jds-manifest-v1\n'
+          printf 'commit=%s\n' "$GITHUB_SHA"
+          printf 'run_id=%s\n' "$GITHUB_RUN_ID"
+          printf 'run_attempt=%s\n' "$GITHUB_RUN_ATTEMPT"
+          printf 'built_at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          printf '%s\n' '---'
+          cat "$HASH_FILE"
+        } > .manifest
+        openssl dgst -sha256 -sign "$HOME/.deploy_key.pem" -out .signature .manifest
     - name: Setup SSH
-      # First create id with rw-user-only permissions, then fill the files with the secrets
+      env:
+        SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
       run: |
-        install -m 600 -D /dev/null ~/.ssh/id_gha
-        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_gha
-        echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+        mkdir -p -m 700 "$HOME/.ssh"
+        install -m 600 -D /dev/null "$HOME/.ssh/id_gha"
+        printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/id_gha"
+        install -m 600 -D /dev/null "$HOME/.ssh/known_hosts"
+        printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
     - name: Transfer to server
-      # Sync files with server
+      env:
+        SSH_CONNECTION: ${{ secrets.SSH_CONNECTION }}
+        NEW_APP_LOCATION: ${{ secrets.NEW_APP_LOCATION }}
       run: |
-        export ID_FILE=$(realpath ~/.ssh/id_gha)
-        rsync --delete -rve "ssh -i $ID_FILE" target/quarkus-app/ ${{ secrets.SSH_CONNECTION }}:${{ secrets.NEW_APP_LOCATION }}
+        ID_FILE="$HOME/.ssh/id_gha"
+        SSH_OPTS="ssh -i $ID_FILE -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes"
+        rsync --delete -rve "$SSH_OPTS" target/quarkus-app/ "${SSH_CONNECTION}:${NEW_APP_LOCATION}"
         touch target/quarkus-app/.done
-        rsync -rve "ssh -i $ID_FILE" target/quarkus-app/.done ${{ secrets.SSH_CONNECTION }}:${{ secrets.NEW_APP_LOCATION }}
+        rsync -rve "$SSH_OPTS" target/quarkus-app/.done "${SSH_CONNECTION}:${NEW_APP_LOCATION}"
