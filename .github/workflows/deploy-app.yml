@@ -28,7 +28,7 @@ jobs:
         install -m 600 -D /dev/null ~/.deploy_key.pem
         echo "${{ secrets.DEPLOY_PRIVATE_KEY }}" > ~/.deploy_key.pem
         cd target/quarkus-app
-        find . -type f -print0 | env LC_ALL=C sort -z | xargs -0 sha256sum | openssl dgst -sha256 -sign ~/.deploy_key.pem -out .signature
+        find . -type f ! -path "./.signature" ! -path "./.done" -print0 | env LC_ALL=C sort -z | xargs -0 sha256sum | openssl dgst -sha256 -sign ~/.deploy_key.pem -out .signature
         cd ../..
         rm ~/.deploy_key.pem
     - name: Setup SSH
@@ -41,5 +41,6 @@ jobs:
       # Sync files with server
       run: |
         export ID_FILE=$(realpath ~/.ssh/id_gha)
-        touch target/quarkus-app/.done
         rsync --delete -rve "ssh -i $ID_FILE" target/quarkus-app/ ${{ secrets.SSH_CONNECTION }}:${{ secrets.NEW_APP_LOCATION }}
+        touch target/quarkus-app/.done
+        rsync -rve "ssh -i $ID_FILE" target/quarkus-app/.done ${{ secrets.SSH_CONNECTION }}:${{ secrets.NEW_APP_LOCATION }}
